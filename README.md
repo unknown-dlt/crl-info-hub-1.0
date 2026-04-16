@@ -1,5 +1,72 @@
-# Vue 3 + TypeScript + Vite
+# CR Info Hub
 
-This template should help get you started developing with Vue 3 and TypeScript in Vite. The template uses Vue 3 `<script setup>` SFCs, check out the [script setup docs](https://v3.vuejs.org/api/sfc-script-setup.html#sfc-script-setup) to learn more.
+Фанатский веб-справочник по **Clash Royale**: каталог карт с русскими описаниями и иллюстрациями, примеры колод, конструктор с эвристическим анализом состава, демо-лента событий и вспомогательные разделы (советы, справочник терминов).
 
-Learn more about the recommended Project Setup and IDE Support in the [Vue Docs TypeScript Guide](https://vuejs.org/guide/typescript/overview.html#project-setup).
+> **Важно.** Clash Royale — торговый знак [Supercell](https://supercell.com/). Проект неофициальный; данные карт основаны на открытых материалах (например, [RoyaleAPI](https://royaleapi.com/)) и выгрузке каталога в репозитории.
+
+## Возможности
+
+- **Главная** — подборка карт «в центре мета-обсуждений», быстрые ссылки по разделам.
+- **Карты** — поиск и фильтры (редкость, тип, эликсир, арена), карточка карты в модальном окне.
+- **Примеры колод** — учебные сборки с тегами; для каждой показывается сжатый анализ (оценка, стиль, оси Н/З/Т/Г).
+- **Конструктор** — 8 слотов, выбор карт из каталога, развёрнутый анализ: итоговый балл, ступень S–D, четыре оси (натиск, защита, темп, гибкость), «цикл₄», найденные синергии из справочника пар, рекомендации и замечания.
+- **События** — демонстрационная лента новостей/ивентов (тексты вымышлены, не официальный календарь Supercell).
+- **Советы** — короткие ориентиры по игре.
+- **Справочник** — термины и логика оценки колоды на сайте.
+
+## Стек
+
+- [Vue 3](https://vuejs.org/) (Composition API, `<script setup>`)
+- [Vue Router](https://router.vuejs.org/)
+- [TypeScript](https://www.typescriptlang.org/)
+- [Vite](https://vitejs.dev/)
+
+## Требования
+
+- [Node.js](https://nodejs.org/) 18+ (рекомендуется LTS)
+- npm (идёт вместе с Node.js)
+
+## Быстрый старт
+
+### Вариант 1 — один клик (Windows)
+
+Дважды запустите **`start.bat`** в корне проекта. Скрипт при необходимости выполнит `npm install` и запустит dev-сервер.
+
+### Вариант 2 — вручную
+
+```bash
+cd crl-info-hub
+npm install
+npm run dev
+```
+
+По умолчанию приложение откроется на [http://localhost:5173](http://localhost:5173) (порт см. в выводе Vite).
+
+## Скрипты npm
+
+| Команда | Назначение |
+|--------|------------|
+| `npm run dev` | Режим разработки (hot reload) |
+| `npm run build` | Сборка для production (`dist/`) |
+| `npm run preview` | Локальный просмотр собранной версии |
+| `npm run update-cards` | Пересборка `cardsCatalog.json` из скрипта (при наличии `scripts/build-cards-catalog.mjs`) |
+
+## Сборка production
+
+```bash
+npm run build
+```
+
+Статика появится в каталоге **`dist/`** — его можно отдавать любым статическим хостингом (GitHub Pages, Netlify, VPS + nginx и т.д.).
+
+## Структура (кратко)
+
+- `src/views/` — страницы приложения
+- `src/components/` — шапка, подвал, карточки
+- `src/data/` — каталог карт, колоды, события, типы
+- `src/logic/deckAnalysis.ts` — эвристический анализ колоды
+- `src/router/` — маршруты
+
+## Лицензия и данные
+
+Код проекта выкладывается в репозиторий в образовательных целях. Права на игру, персонажей и официальные тексты принадлежат Supercell. Используйте материалы ответственно.
